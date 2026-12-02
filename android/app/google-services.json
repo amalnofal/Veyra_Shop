@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "786662177186",
+    "project_id": "veyra-shop",
+    "storage_bucket": "veyra-shop.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:786662177186:android:b677e36feb88bb66621afb",
+        "android_client_info": {
+          "package_name": "com.example.veyra_shop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDP-EO7ls7HhoHKhZYpSFKZgdmdt5rVpcc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
