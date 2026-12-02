@@ -1,0 +1,24 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../../core/utils/app_snack_bar.dart';
+import '../../../domain/entities/product.dart';
+import 'product_card.dart';
+
+/// The card used by every product list; opens the product details.
+class ProductCardItem extends StatelessWidget {
+  const ProductCardItem({super.key, required this.product});
+
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    return ProductCard(
+      product: product,
+      isFavorite: false,
+      onTap: () => context.push('/product/${product.id}'),
+      onFavorite: () => AppSnackBar.show(context, 'Favorites are coming next.'),
+      onAddToCart: () => AppSnackBar.show(context, 'Cart is coming next.'),
+    );
+  }
+}
