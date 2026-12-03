@@ -7,6 +7,10 @@ import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/cart/data/datasources/cart_remote_data_source.dart';
+import '../../features/cart/data/repositories/cart_repository_impl.dart';
+import '../../features/cart/domain/repositories/cart_repository.dart';
+import '../../features/cart/presentation/cubit/cart_cubit.dart';
 import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
 import '../../features/favorites/data/repositories/favorites_repository_impl.dart';
 import '../../features/favorites/domain/repositories/favorites_repository.dart';
@@ -57,5 +61,14 @@ Future<void> setupDependencies() async {
     )
     ..registerLazySingleton<FavoritesCubit>(
       () => FavoritesCubit(sl<FavoritesRepository>(), sl<AuthCubit>()),
+    )
+    ..registerLazySingleton<CartRemoteDataSource>(
+      () => CartRemoteDataSource(sl<FirebaseFirestore>()),
+    )
+    ..registerLazySingleton<CartRepository>(
+      () => CartRepositoryImpl(sl<CartRemoteDataSource>()),
+    )
+    ..registerLazySingleton<CartCubit>(
+      () => CartCubit(sl<CartRepository>(), sl<AuthCubit>()),
     );
 }

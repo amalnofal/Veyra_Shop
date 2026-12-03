@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../../core/utils/app_snack_bar.dart';
 import '../../../../../core/widgets/primary_button.dart';
 import '../../../../../core/widgets/quantity_selector.dart';
+import '../../../../cart/presentation/utils/add_to_cart.dart';
 import '../../../../favorites/presentation/cubit/favorites_cubit.dart';
 import '../../cubit/product_details_cubit.dart';
 import '../../cubit/product_details_state.dart';
@@ -37,7 +37,7 @@ class PurchaseRow extends StatelessWidget {
             label: product.inStock ? 'Add to bag' : 'Unavailable',
             icon: Icons.shopping_bag_outlined,
             onPressed: product.inStock
-                ? () => AppSnackBar.show(context, 'Cart is coming next.')
+                ? () => addToCart(context, product, quantity: state.quantity)
                 : null,
           ),
         ),
