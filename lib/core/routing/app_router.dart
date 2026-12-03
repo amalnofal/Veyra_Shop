@@ -2,6 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/auth/presentation/cubit/auth_form_cubit.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/presentation/cubit/categories_cubit.dart';
 import '../../features/products/presentation/cubit/home_cubit.dart';
@@ -17,13 +23,25 @@ import '../../features/shell/presentation/screens/coming_soon_screen.dart';
 import '../../features/shell/presentation/screens/main_shell.dart';
 import '../di/injection.dart';
 import '../widgets/empty_state.dart';
+import 'app_routes.dart';
+import 'stream_refresh_notifier.dart';
 
 final _rootKey = GlobalKey<NavigatorState>();
 
-GoRouter createRouter() {
+GoRouter createRouter(AuthCubit authCubit) {
   return GoRouter(
     navigatorKey: _rootKey,
-    initialLocation: '/home',
+    initialLocation: AppRoutes.home,
+    refreshListenable: StreamRefreshNotifier(authCubit.stream),
+    // Signed-out users only see the auth screens; signed-in users skip them.
+    redirect: (context, state) {
+      final signedIn = authCubit.state.isAuthenticated;
+      final onAuthRoute = AppRoutes.authRoutes.contains(state.matchedLocation);
+
+      if (!signedIn) return onAuthRoute ? null : AppRoutes.login;
+      if (onAuthRoute) return AppRoutes.home;
+      return null;
+    },
     errorBuilder: (context, state) => Scaffold(
       body: SafeArea(
         child: EmptyState(
@@ -31,7 +49,7 @@ GoRouter createRouter() {
           title: 'Page not found',
           message: "We couldn't find what you were looking for.",
           actionLabel: 'Go home',
-          onAction: () => context.go('/home'),
+          onAction: () => context.go(AppRoutes.home),
         ),
       ),
     ),
@@ -43,7 +61,7 @@ GoRouter createRouter() {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/home',
+                path: AppRoutes.home,
                 builder: (context, state) => BlocProvider(
                   create: (_) => HomeCubit(sl<ProductRepository>())..load(),
                   child: const HomeScreen(),
@@ -89,14 +107,42 @@ GoRouter createRouter() {
             routes: [
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => const ComingSoonScreen(
+                builder: (context, state) => ComingSoonScreen(
                   icon: Icons.person_outline_rounded,
                   title: 'Your account',
+                  actionLabel: 'Sign out',
+                  onAction: authCubit.signOut,
                 ),
               ),
             ],
           ),
         ],
+      ),
+
+      // Auth screens: each one gets its own form cubit.
+      GoRoute(
+        path: AppRoutes.login,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) => AuthFormCubit(sl<AuthRepository>()),
+          child: const LoginScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.register,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) => AuthFormCubit(sl<AuthRepository>()),
+          child: const RegisterScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) => AuthFormCubit(sl<AuthRepository>()),
+          child: const ForgotPasswordScreen(),
+        ),
       ),
 
       // Full-screen routes above the tabs (no bottom bar).

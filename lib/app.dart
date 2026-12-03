@@ -1,8 +1,11 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:veyra_shop/core/theme/app_theme.dart';
 
+import 'core/di/injection.dart';
 import 'core/routing/app_router.dart';
+import 'core/theme/app_theme.dart';
+import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 class VeyraShop extends StatefulWidget {
   const VeyraShop({super.key});
@@ -12,22 +15,26 @@ class VeyraShop extends StatefulWidget {
 }
 
 class _VeyraAppState extends State<VeyraShop> {
-  late final GoRouter _router = createRouter();
+  late final GoRouter _router = createRouter(sl<AuthCubit>());
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'VEYRA SHOP',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      routerConfig: _router,
-      builder: (context, child) {
-        return MediaQuery.withClampedTextScaling(
-          minScaleFactor: 0.9,
-          maxScaleFactor: 1.3,
-          child: child ?? const SizedBox.shrink(),
-        );
-      },
+    // The session lives for the whole app, so it is provided, not created.
+    return BlocProvider.value(
+      value: sl<AuthCubit>(),
+      child: MaterialApp.router(
+        title: 'VEYRA SHOP',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        routerConfig: _router,
+        builder: (context, child) {
+          return MediaQuery.withClampedTextScaling(
+            minScaleFactor: 0.9,
+            maxScaleFactor: 1.3,
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
+      ),
     );
   }
 }
