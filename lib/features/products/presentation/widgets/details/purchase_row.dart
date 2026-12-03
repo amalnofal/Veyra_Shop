@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/utils/app_snack_bar.dart';
 import '../../../../../core/widgets/primary_button.dart';
 import '../../../../../core/widgets/quantity_selector.dart';
+import '../../../../favorites/presentation/cubit/favorites_cubit.dart';
 import '../../cubit/product_details_cubit.dart';
 import '../../cubit/product_details_state.dart';
 import 'favorite_square_button.dart';
@@ -17,6 +18,9 @@ class PurchaseRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<ProductDetailsCubit>();
     final product = state.product!;
+    final isFavorite = context.select<FavoritesCubit, bool>(
+      (favorites) => favorites.state.contains(product.id),
+    );
 
     return Row(
       children: [
@@ -39,8 +43,8 @@ class PurchaseRow extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         FavoriteSquareButton(
-          isFavorite: false,
-          onTap: () => AppSnackBar.show(context, 'Favorites are coming next.'),
+          isFavorite: isFavorite,
+          onTap: () => context.read<FavoritesCubit>().toggle(product.id),
         ),
       ],
     );

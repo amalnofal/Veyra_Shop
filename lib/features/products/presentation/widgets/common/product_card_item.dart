@@ -1,7 +1,9 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/utils/app_snack_bar.dart';
+import '../../../../favorites/presentation/cubit/favorites_cubit.dart';
 import '../../../domain/entities/product.dart';
 import 'product_card.dart';
 
@@ -13,11 +15,15 @@ class ProductCardItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isFavorite = context.select<FavoritesCubit, bool>(
+      (cubit) => cubit.state.contains(product.id),
+    );
+
     return ProductCard(
       product: product,
-      isFavorite: false,
+      isFavorite: isFavorite,
       onTap: () => context.push('/product/${product.id}'),
-      onFavorite: () => AppSnackBar.show(context, 'Favorites are coming next.'),
+      onFavorite: () => context.read<FavoritesCubit>().toggle(product.id),
       onAddToCart: () => AppSnackBar.show(context, 'Cart is coming next.'),
     );
   }

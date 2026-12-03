@@ -7,6 +7,10 @@ import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
+import '../../features/favorites/data/datasources/favorites_remote_data_source.dart';
+import '../../features/favorites/data/repositories/favorites_repository_impl.dart';
+import '../../features/favorites/domain/repositories/favorites_repository.dart';
+import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
 import '../../features/products/data/datasources/product_remote_data_source.dart';
 import '../../features/products/data/repositories/product_repository_impl.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
@@ -44,5 +48,14 @@ Future<void> setupDependencies() async {
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(sl<AuthRemoteDataSource>()),
     )
-    ..registerLazySingleton<AuthCubit>(() => AuthCubit(sl<AuthRepository>()));
+    ..registerLazySingleton<AuthCubit>(() => AuthCubit(sl<AuthRepository>()))
+    ..registerLazySingleton<FavoritesRemoteDataSource>(
+      () => FavoritesRemoteDataSource(sl<FirebaseFirestore>()),
+    )
+    ..registerLazySingleton<FavoritesRepository>(
+      () => FavoritesRepositoryImpl(sl<FavoritesRemoteDataSource>()),
+    )
+    ..registerLazySingleton<FavoritesCubit>(
+      () => FavoritesCubit(sl<FavoritesRepository>(), sl<AuthCubit>()),
+    );
 }

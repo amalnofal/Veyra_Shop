@@ -8,6 +8,9 @@ import '../../features/auth/presentation/cubit/auth_form_cubit.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/favorites/presentation/cubit/favorite_products_cubit.dart';
+import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
+import '../../features/favorites/presentation/screens/favorites_screen.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/presentation/cubit/categories_cubit.dart';
 import '../../features/products/presentation/cubit/home_cubit.dart';
@@ -85,9 +88,12 @@ GoRouter createRouter(AuthCubit authCubit) {
             routes: [
               GoRoute(
                 path: '/favorites',
-                builder: (context, state) => const ComingSoonScreen(
-                  icon: Icons.favorite_border_rounded,
-                  title: 'Saved pieces',
+                builder: (context, state) => BlocProvider(
+                  create: (_) => FavoriteProductsCubit(
+                    sl<ProductRepository>(),
+                    sl<FavoritesCubit>(),
+                  ),
+                  child: const FavoritesScreen(),
                 ),
               ),
             ],

@@ -6,6 +6,7 @@ import 'core/di/injection.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
+import 'features/favorites/presentation/cubit/favorites_cubit.dart';
 
 class VeyraShop extends StatefulWidget {
   const VeyraShop({super.key});
@@ -19,9 +20,12 @@ class _VeyraAppState extends State<VeyraShop> {
 
   @override
   Widget build(BuildContext context) {
-    // The session lives for the whole app, so it is provided, not created.
-    return BlocProvider.value(
-      value: sl<AuthCubit>(),
+    // Session and favorites live for the whole app, so they are provided, not created.
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: sl<AuthCubit>()),
+        BlocProvider.value(value: sl<FavoritesCubit>()),
+      ],
       child: MaterialApp.router(
         title: 'VEYRA SHOP',
         debugShowCheckedModeBanner: false,
