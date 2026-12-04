@@ -22,6 +22,15 @@ class AddressesState extends Equatable {
     return items.isEmpty ? null : items.first;
   }
 
+  /// The address with [id] if it still exists, otherwise the default one.
+  /// Checkout uses it so a deleted or not yet chosen address falls back.
+  Address? resolve(String? id) {
+    for (final address in items) {
+      if (address.id == id) return address;
+    }
+    return defaultAddress;
+  }
+
   @override
   List<Object?> get props => [items, status];
 }

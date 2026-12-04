@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/addresses/domain/entities/address.dart';
+import '../../features/addresses/presentation/cubit/addresses_cubit.dart';
 import '../../features/addresses/presentation/screens/address_form_screen.dart';
 import '../../features/addresses/presentation/screens/addresses_screen.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -11,12 +12,16 @@ import '../../features/auth/presentation/cubit/auth_form_cubit.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/cart/domain/entities/cart_line.dart';
 import '../../features/cart/presentation/cubit/cart_cubit.dart';
 import '../../features/cart/presentation/cubit/cart_products_cubit.dart';
 import '../../features/cart/presentation/screens/cart_screen.dart';
+import '../../features/checkout/presentation/cubit/checkout_cubit.dart';
+import '../../features/checkout/presentation/screens/checkout_screen.dart';
 import '../../features/favorites/presentation/cubit/favorite_products_cubit.dart';
 import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
 import '../../features/favorites/presentation/screens/favorites_screen.dart';
+import '../../features/orders/domain/repositories/order_repository.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/presentation/cubit/categories_cubit.dart';
 import '../../features/products/presentation/cubit/home_cubit.dart';
@@ -200,6 +205,20 @@ GoRouter createRouter(AuthCubit authCubit) {
         parentNavigatorKey: _rootKey,
         builder: (context, state) =>
             AddressFormScreen(address: state.extra as Address?),
+      ),
+      GoRoute(
+        path: AppRoutes.checkout,
+        parentNavigatorKey: _rootKey,
+        // The bag lines are passed by the Cart screen (see `CartContent`).
+        builder: (context, state) => BlocProvider(
+          create: (_) => CheckoutCubit(
+            sl<OrderRepository>(),
+            sl<AddressesCubit>(),
+            authCubit,
+            lines: state.extra as List<CartLine>? ?? const [],
+          ),
+          child: const CheckoutScreen(),
+        ),
       ),
     ],
   );

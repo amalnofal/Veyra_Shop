@@ -1,6 +1,7 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/utils/app_snack_bar.dart';
+import '../../../../core/routing/app_routes.dart';
 import '../../../../core/utils/responsive.dart';
 import '../cubit/cart_products_state.dart';
 import 'cart_line_tile.dart';
@@ -31,9 +32,8 @@ class CartContent extends StatelessWidget {
         ),
         CartSummaryBar(
           summary: state.summary,
-          // Checkout is built in a later step.
-          onCheckout: () =>
-              AppSnackBar.show(context, 'Checkout is coming in the next step'),
+          // Checkout reviews the bag exactly as it is when this is tapped.
+          onCheckout: () => context.push(AppRoutes.checkout, extra: state.lines),
         ),
       ],
     );
