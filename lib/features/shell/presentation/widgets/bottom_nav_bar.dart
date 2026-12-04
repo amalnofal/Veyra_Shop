@@ -8,10 +8,14 @@ class BottomNavBar extends StatelessWidget {
     super.key,
     required this.currentIndex,
     required this.onTap,
+    this.badges = const {},
   });
 
   final int currentIndex;
   final ValueChanged<int> onTap;
+
+  /// Tab index -> counter shown over its icon.
+  final Map<int, int> badges;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +39,7 @@ class BottomNavBar extends StatelessWidget {
                 child: NavButton(
                   item: NavItem.tabs[i],
                   selected: i == currentIndex,
+                  badgeCount: badges[i] ?? 0,
                   onTap: () => onTap(i),
                 ),
               ),

@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/utils/app_snack_bar.dart';
 import '../../../products/domain/entities/product.dart';
-import '../cubit/add_to_cart_result.dart';
 import '../cubit/cart_cubit.dart';
 
 /// Adds the product to the cart and tells the user what happened.

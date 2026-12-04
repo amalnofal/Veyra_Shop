@@ -7,6 +7,9 @@ class NavItem {
   final IconData icon;
   final IconData activeIcon;
 
+  /// Position of the Bag tab, where the cart count badge is shown.
+  static const bagIndex = 3;
+
   /// Same order as the router branches.
   static const tabs = [
     NavItem('Home', Icons.home_outlined, Icons.home_rounded),

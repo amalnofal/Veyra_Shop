@@ -33,10 +33,10 @@ class CartRemoteDataSource {
     }, SetOptions(merge: true));
   }
 
+  /// `update` (not `set`) so a line removed on another device is not
+  /// recreated without `addedAt`, which would hide it from the ordered query.
   Future<void> setQuantity(String uid, int productId, int quantity) {
-    return _cart(uid)
-        .doc('$productId')
-        .set({'productId': productId, 'quantity': quantity}, SetOptions(merge: true));
+    return _cart(uid).doc('$productId').update({'quantity': quantity});
   }
 
   Future<void> remove(String uid, int productId) {

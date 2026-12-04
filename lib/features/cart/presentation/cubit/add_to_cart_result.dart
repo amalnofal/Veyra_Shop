@@ -1,1 +1,0 @@
-enum AddToCartResult { added, stockLimit }

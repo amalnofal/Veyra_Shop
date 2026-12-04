@@ -8,6 +8,9 @@ import '../../features/auth/presentation/cubit/auth_form_cubit.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/cart/presentation/cubit/cart_cubit.dart';
+import '../../features/cart/presentation/cubit/cart_products_cubit.dart';
+import '../../features/cart/presentation/screens/cart_screen.dart';
 import '../../features/favorites/presentation/cubit/favorite_products_cubit.dart';
 import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
 import '../../features/favorites/presentation/screens/favorites_screen.dart';
@@ -102,9 +105,12 @@ GoRouter createRouter(AuthCubit authCubit) {
             routes: [
               GoRoute(
                 path: '/cart',
-                builder: (context, state) => const ComingSoonScreen(
-                  icon: Icons.shopping_bag_outlined,
-                  title: 'Shopping bag',
+                builder: (context, state) => BlocProvider(
+                  create: (_) => CartProductsCubit(
+                    sl<ProductRepository>(),
+                    sl<CartCubit>(),
+                  ),
+                  child: const CartScreen(),
                 ),
               ),
             ],

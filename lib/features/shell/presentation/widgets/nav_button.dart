@@ -10,11 +10,15 @@ class NavButton extends StatelessWidget {
     required this.item,
     required this.selected,
     required this.onTap,
+    this.badgeCount = 0,
   });
 
   final NavItem item;
   final bool selected;
   final VoidCallback onTap;
+
+  /// Small counter over the icon; hidden when 0.
+  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,22 @@ class NavButton extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(selected ? item.activeIcon : item.icon, size: 23, color: color),
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Icon(
+                  selected ? item.activeIcon : item.icon,
+                  size: 23,
+                  color: color,
+                ),
+                if (badgeCount > 0)
+                  Positioned(
+                    left: 13,
+                    top: -6,
+                    child: _Badge(count: badgeCount),
+                  ),
+              ],
+            ),
             const SizedBox(height: 3),
             Text(
               item.label,
@@ -40,6 +59,30 @@ class NavButton extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.discount,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.white, width: 1.5),
+      ),
+      child: Text(
+        count > 99 ? '99+' : '$count',
+        style: context.textStyles.badge.copyWith(fontSize: 9, height: 1.1),
       ),
     );
   }
