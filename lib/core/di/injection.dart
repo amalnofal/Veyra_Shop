@@ -3,6 +3,10 @@ import 'package:dio/dio.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../features/addresses/data/datasources/address_remote_data_source.dart';
+import '../../features/addresses/data/repositories/address_repository_impl.dart';
+import '../../features/addresses/domain/repositories/address_repository.dart';
+import '../../features/addresses/presentation/cubit/addresses_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -70,5 +74,14 @@ Future<void> setupDependencies() async {
     )
     ..registerLazySingleton<CartCubit>(
       () => CartCubit(sl<CartRepository>(), sl<AuthCubit>()),
+    )
+    ..registerLazySingleton<AddressRemoteDataSource>(
+      () => AddressRemoteDataSource(sl<FirebaseFirestore>()),
+    )
+    ..registerLazySingleton<AddressRepository>(
+      () => AddressRepositoryImpl(sl<AddressRemoteDataSource>()),
+    )
+    ..registerLazySingleton<AddressesCubit>(
+      () => AddressesCubit(sl<AddressRepository>(), sl<AuthCubit>()),
     );
 }

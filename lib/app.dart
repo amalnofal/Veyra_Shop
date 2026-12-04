@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/di/injection.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/addresses/presentation/cubit/addresses_cubit.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 import 'features/cart/presentation/cubit/cart_cubit.dart';
 import 'features/favorites/presentation/cubit/favorites_cubit.dart';
@@ -21,12 +22,13 @@ class _VeyraAppState extends State<VeyraShop> {
 
   @override
   Widget build(BuildContext context) {
-    // Session, favorites and cart live for the whole app, so they are provided, not created.
+    // Session, favorites, cart and addresses live for the whole app, so they are provided, not created.
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: sl<AuthCubit>()),
         BlocProvider.value(value: sl<FavoritesCubit>()),
         BlocProvider.value(value: sl<CartCubit>()),
+        BlocProvider.value(value: sl<AddressesCubit>()),
       ],
       child: MaterialApp.router(
         title: 'VEYRA SHOP',
