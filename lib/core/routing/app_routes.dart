@@ -4,6 +4,9 @@ abstract final class AppRoutes {
   static const register = '/register';
   static const forgotPassword = '/forgot-password';
 
+  static const addresses = '/addresses';
+  static const addressForm = '/addresses/form';
+
   /// Screens a signed-out user is allowed to see.
   static const authRoutes = {login, register, forgotPassword};
 }

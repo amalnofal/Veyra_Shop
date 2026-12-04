@@ -2,6 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/addresses/domain/entities/address.dart';
+import '../../features/addresses/presentation/screens/address_form_screen.dart';
+import '../../features/addresses/presentation/screens/addresses_screen.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/cubit/auth_form_cubit.dart';
@@ -25,7 +28,7 @@ import '../../features/products/presentation/screens/home_screen.dart';
 import '../../features/products/presentation/screens/listing_screen.dart';
 import '../../features/products/presentation/screens/product_details_screen.dart';
 import '../../features/products/presentation/screens/search_screen.dart';
-import '../../features/shell/presentation/screens/coming_soon_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shell/presentation/screens/main_shell.dart';
 import '../di/injection.dart';
 import '../widgets/empty_state.dart';
@@ -119,12 +122,7 @@ GoRouter createRouter(AuthCubit authCubit) {
             routes: [
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => ComingSoonScreen(
-                  icon: Icons.person_outline_rounded,
-                  title: 'Your account',
-                  actionLabel: 'Sign out',
-                  onAction: authCubit.signOut,
-                ),
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),
@@ -188,6 +186,20 @@ GoRouter createRouter(AuthCubit authCubit) {
             child: const ProductDetailsScreen(),
           );
         },
+      ),
+      GoRoute(
+        path: AppRoutes.addresses,
+        parentNavigatorKey: _rootKey,
+        // `?select=1` is used by checkout: tapping an address returns it.
+        builder: (context, state) => AddressesScreen(
+          selecting: state.uri.queryParameters['select'] == '1',
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.addressForm,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) =>
+            AddressFormScreen(address: state.extra as Address?),
       ),
     ],
   );
