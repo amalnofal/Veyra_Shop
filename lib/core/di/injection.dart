@@ -19,6 +19,9 @@ import '../../features/favorites/data/datasources/favorites_remote_data_source.d
 import '../../features/favorites/data/repositories/favorites_repository_impl.dart';
 import '../../features/favorites/domain/repositories/favorites_repository.dart';
 import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
+import '../../features/orders/data/datasources/order_remote_data_source.dart';
+import '../../features/orders/data/repositories/order_repository_impl.dart';
+import '../../features/orders/domain/repositories/order_repository.dart';
 import '../../features/products/data/datasources/product_remote_data_source.dart';
 import '../../features/products/data/repositories/product_repository_impl.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
@@ -83,5 +86,11 @@ Future<void> setupDependencies() async {
     )
     ..registerLazySingleton<AddressesCubit>(
       () => AddressesCubit(sl<AddressRepository>(), sl<AuthCubit>()),
+    )
+    ..registerLazySingleton<OrderRemoteDataSource>(
+      () => OrderRemoteDataSource(sl<FirebaseFirestore>()),
+    )
+    ..registerLazySingleton<OrderRepository>(
+      () => OrderRepositoryImpl(sl<OrderRemoteDataSource>()),
     );
 }
