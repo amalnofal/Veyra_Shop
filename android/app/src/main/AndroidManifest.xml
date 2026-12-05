@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Flutter only adds this in debug and profile builds. Without it a
+         release build cannot reach DummyJSON or Firebase. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="veyra_shop"
+        android:label="VEYRA SHOP"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
