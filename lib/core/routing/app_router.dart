@@ -21,7 +21,11 @@ import '../../features/checkout/presentation/screens/checkout_screen.dart';
 import '../../features/favorites/presentation/cubit/favorite_products_cubit.dart';
 import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
 import '../../features/favorites/presentation/screens/favorites_screen.dart';
+import '../../features/orders/domain/entities/order.dart';
 import '../../features/orders/domain/repositories/order_repository.dart';
+import '../../features/orders/presentation/cubit/orders_cubit.dart';
+import '../../features/orders/presentation/screens/order_details_screen.dart';
+import '../../features/orders/presentation/screens/orders_screen.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/presentation/cubit/categories_cubit.dart';
 import '../../features/products/presentation/cubit/home_cubit.dart';
@@ -219,6 +223,22 @@ GoRouter createRouter(AuthCubit authCubit) {
           ),
           child: const CheckoutScreen(),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.orders,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) =>
+              OrdersCubit(sl<OrderRepository>(), authCubit.state.user?.uid),
+          child: const OrdersScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/orders/:id',
+        parentNavigatorKey: _rootKey,
+        // The order is passed by the screen that opens this one.
+        builder: (context, state) =>
+            OrderDetailsScreen(order: state.extra as Order?),
       ),
     ],
   );

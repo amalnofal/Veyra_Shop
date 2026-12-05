@@ -58,6 +58,15 @@ class OrderPlacedView extends StatelessWidget {
               onPressed: () => context.go(AppRoutes.home),
               child: const Text('Continue shopping'),
             ),
+            const SizedBox(height: 10),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(minimumSize: const Size(200, 46)),
+              onPressed: () => context.push(
+                AppRoutes.orderDetails(order.id),
+                extra: order,
+              ),
+              child: const Text('View order'),
+            ),
           ],
         ),
       ),

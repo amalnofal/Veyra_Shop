@@ -28,6 +28,12 @@ class ProfileScreen extends StatelessWidget {
             ProfileHeader(user: user),
             const SizedBox(height: 28),
             ProfileTile(
+              icon: Icons.receipt_long_outlined,
+              label: 'My orders',
+              onTap: () => context.push(AppRoutes.orders),
+            ),
+            const SizedBox(height: 10),
+            ProfileTile(
               icon: Icons.location_on_outlined,
               label: 'My addresses',
               onTap: () => context.push(AppRoutes.addresses),

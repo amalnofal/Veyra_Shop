@@ -8,6 +8,9 @@ abstract final class AppRoutes {
   static const addressForm = '/addresses/form';
   static const checkout = '/checkout';
 
+  static const orders = '/orders';
+  static String orderDetails(String id) => '/orders/$id';
+
   /// Screens a signed-out user is allowed to see.
   static const authRoutes = {login, register, forgotPassword};
 }
