@@ -7,6 +7,10 @@ import '../../features/addresses/data/datasources/address_remote_data_source.dar
 import '../../features/addresses/data/repositories/address_repository_impl.dart';
 import '../../features/addresses/domain/repositories/address_repository.dart';
 import '../../features/addresses/presentation/cubit/addresses_cubit.dart';
+import '../../features/admin/data/datasources/admin_remote_data_source.dart';
+import '../../features/admin/data/repositories/admin_repository_impl.dart';
+import '../../features/admin/domain/repositories/admin_repository.dart';
+import '../../features/admin/presentation/cubit/admin_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -103,6 +107,15 @@ Future<void> setupDependencies() async {
     )
     ..registerLazySingleton<ProfileRepository>(
       () => ProfileRepositoryImpl(sl<ProfileRemoteDataSource>()),
+    )
+    ..registerLazySingleton<AdminRemoteDataSource>(
+      () => AdminRemoteDataSource(sl<FirebaseFirestore>()),
+    )
+    ..registerLazySingleton<AdminRepository>(
+      () => AdminRepositoryImpl(sl<AdminRemoteDataSource>()),
+    )
+    ..registerLazySingleton<AdminCubit>(
+      () => AdminCubit(sl<AdminRepository>(), sl<AuthCubit>()),
     )
     // A fresh cubit for every sheet or screen that needs one.
     ..registerFactory<EditNameCubit>(

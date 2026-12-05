@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/box_icon.dart';
+import '../../../admin/presentation/cubit/admin_cubit.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../widgets/edit_name_sheet.dart';
@@ -20,6 +21,7 @@ class ProfileScreen extends StatelessWidget {
     final user = context.select<AuthCubit, AppUser?>(
       (auth) => auth.state.user,
     );
+    final isAdmin = context.select<AdminCubit, bool>((admin) => admin.state);
     final padding = context.pagePadding;
 
     return Scaffold(
@@ -50,6 +52,12 @@ class ProfileScreen extends StatelessWidget {
                   label: 'Change password',
                   onTap: () => context.push(AppRoutes.changePassword),
                 ),
+                if (isAdmin)
+                  ProfileTile(
+                    icon: const Icon(Icons.admin_panel_settings_outlined),
+                    label: 'Admin panel',
+                    onTap: () => context.push(AppRoutes.admin),
+                  ),
                 ProfileTile(
                   icon: const Icon(Icons.logout_rounded),
                   label: 'Sign out',

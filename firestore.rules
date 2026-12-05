@@ -40,6 +40,13 @@ service cloud.firestore {
         && order.paymentMethod in ['cashOnDelivery', 'card'];
     }
 
+    // A user is an admin when admins/{uid} exists. It is created by hand in the
+    // Firebase console, so nobody can make themselves an admin from the app.
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
       allow create, update: if isOwner(uid) && validProfile();

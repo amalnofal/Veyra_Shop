@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/addresses/domain/entities/address.dart';
+import '../../features/admin/presentation/cubit/admin_cubit.dart';
+import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
 import '../../features/addresses/presentation/cubit/addresses_cubit.dart';
 import '../../features/addresses/presentation/screens/address_form_screen.dart';
 import '../../features/addresses/presentation/screens/addresses_screen.dart';
@@ -60,6 +62,11 @@ GoRouter createRouter(AuthCubit authCubit) {
 
       if (!signedIn) return onAuthRoute ? null : AppRoutes.login;
       if (onAuthRoute) return AppRoutes.home;
+      // The admin screens are only for admins (Firestore rules enforce it too).
+      if (state.matchedLocation.startsWith(AppRoutes.admin) &&
+          !sl<AdminCubit>().state) {
+        return AppRoutes.home;
+      }
       return null;
     },
     errorBuilder: (context, state) => Scaffold(
@@ -249,6 +256,11 @@ GoRouter createRouter(AuthCubit authCubit) {
           create: (_) => sl<ChangePasswordCubit>(),
           child: const ChangePasswordScreen(),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.admin,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => const AdminDashboardScreen(),
       ),
     ],
   );
