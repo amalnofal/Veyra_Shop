@@ -26,6 +26,7 @@ import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
 import '../../features/orders/data/datasources/order_remote_data_source.dart';
 import '../../features/orders/data/repositories/order_repository_impl.dart';
 import '../../features/orders/domain/repositories/order_repository.dart';
+import '../../features/products/data/datasources/custom_product_remote_data_source.dart';
 import '../../features/products/data/datasources/product_remote_data_source.dart';
 import '../../features/profile/data/datasources/profile_remote_data_source.dart';
 import '../../features/profile/data/repositories/profile_repository_impl.dart';
@@ -54,8 +55,14 @@ Future<void> setupDependencies() async {
     ..registerLazySingleton<ProductRemoteDataSource>(
       () => ProductRemoteDataSource(sl<Dio>()),
     )
+    ..registerLazySingleton<CustomProductRemoteDataSource>(
+      () => CustomProductRemoteDataSource(sl<FirebaseFirestore>()),
+    )
     ..registerLazySingleton<ProductRepository>(
-      () => ProductRepositoryImpl(sl<ProductRemoteDataSource>()),
+      () => ProductRepositoryImpl(
+        sl<ProductRemoteDataSource>(),
+        sl<CustomProductRemoteDataSource>(),
+      ),
     )
     ..registerLazySingleton<SearchCubit>(
       () => SearchCubit(sl<ProductRepository>()),

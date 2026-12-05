@@ -3,6 +3,8 @@ import '../entities/product.dart';
 import '../entities/product_page.dart';
 import '../entities/product_sort.dart';
 
+/// The catalog is DummyJSON plus the products an admin added in Firestore.
+/// Admin products are listed first, then DummyJSON, each in the chosen sort.
 abstract class ProductRepository {
   Future<ProductPage> getProducts({
     required int skip,
@@ -33,4 +35,14 @@ abstract class ProductRepository {
 
   /// Category slug -> thumbnail of its first product, fetched in one request.
   Future<Map<String, String>> getCategoryThumbnails();
+
+  /// Admin only: the products stored in Firestore, newest first. Throws a
+  /// `Failure` when they cannot be loaded.
+  Future<List<Product>> getCustomProducts();
+
+  /// Admin only: creates the product when its id is 0, otherwise updates it.
+  Future<void> saveCustomProduct(Product product);
+
+  /// Admin only.
+  Future<void> deleteCustomProduct(int id);
 }

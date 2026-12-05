@@ -1,6 +1,7 @@
 rules_version = '2';
 
 // VEYRA Shop: every user can only reach their own data, under users/{uid}.
+// Products added by an admin are readable by every signed-in user.
 // Orders can be created but never changed or deleted by the app, so an order
 // (items, prices, total, status) cannot be edited after it is placed.
 service cloud.firestore {
@@ -12,6 +13,33 @@ service cloud.firestore {
 
     function isOwner(uid) {
       return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // A product added by an admin (DummyJSON products are not stored here).
+    function validProduct() {
+      let p = request.resource.data;
+      return p.keys().hasOnly([
+          'id', 'title', 'description', 'category', 'price',
+          'discountPercentage', 'rating', 'stock', 'thumbnail', 'brand',
+          'images', 'tags', 'createdAt'
+        ])
+        && p.title is string && p.title.size() > 0
+        && p.description is string
+        && p.category is string && p.category.size() > 0
+        && p.price is number && p.price >= 0
+        && p.discountPercentage is number
+        && p.discountPercentage >= 0 && p.discountPercentage < 100
+        && p.rating is number
+        && p.stock is int && p.stock >= 0
+        && p.thumbnail is string && p.thumbnail.size() > 0
+        && (p.brand == null || p.brand is string)
+        && p.images is list
+        && p.tags is list;
     }
 
     // The profile document written at registration and when the name changes.
@@ -45,6 +73,18 @@ service cloud.firestore {
     match /admins/{uid} {
       allow read: if isOwner(uid);
       allow write: if false;
+    }
+
+    // Any signed-in user can browse products; only admins change them.
+    match /products/{productId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && validProduct();
+      allow delete: if isAdmin();
+    }
+
+    // Holds the next product id (see CustomProductRemoteDataSource).
+    match /meta/{docId} {
+      allow read, write: if isAdmin();
     }
 
     match /users/{uid} {

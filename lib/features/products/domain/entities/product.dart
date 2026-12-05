@@ -58,6 +58,12 @@ class Product extends Equatable {
   final String? returnPolicy;
   final int? minimumOrderQuantity;
 
+  /// DummyJSON ids stay below this; products added by an admin start here.
+  static const customIdStart = 1000;
+
+  /// Created by an admin (stored in Firestore) rather than served by DummyJSON.
+  bool get isCustom => id >= customIdStart;
+
   bool get inStock => stock > 0;
 
   bool get hasDiscount => discountPercentage > 0;

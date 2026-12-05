@@ -28,6 +28,23 @@ abstract final class ProductModel {
     );
   }
 
+  /// The fields an admin edits, as stored in `products/{id}`.
+  static Map<String, dynamic> toMap(Product product) {
+    return {
+      'title': product.title,
+      'description': product.description,
+      'category': product.category,
+      'price': product.price,
+      'discountPercentage': product.discountPercentage,
+      'rating': product.rating,
+      'stock': product.stock,
+      'thumbnail': product.thumbnail,
+      'brand': product.brand,
+      'images': product.images,
+      'tags': product.tags,
+    };
+  }
+
   static ProductReview _reviewFromJson(Map<String, dynamic> json) {
     return ProductReview(
       rating: (json['rating'] as num?)?.toInt() ?? 0,

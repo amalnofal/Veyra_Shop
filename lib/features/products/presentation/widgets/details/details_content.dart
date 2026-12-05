@@ -42,8 +42,11 @@ class DetailsContent extends StatelessWidget {
           Text(product.eyebrowLabel.toUpperCase(), style: styles.overline),
           const SizedBox(height: 8),
           Text(product.title, style: styles.display),
-          const SizedBox(height: 10),
-          RatingRow(product: product),
+          // Admin products have no rating yet.
+          if (product.rating > 0) ...[
+            const SizedBox(height: 10),
+            RatingRow(product: product),
+          ],
           const SizedBox(height: 14),
           PriceRow(product: product),
           const SizedBox(height: 16),
