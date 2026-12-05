@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// VEYRA Shop: every user can only reach their own data, under users/{uid}.
+// Orders can be created but never changed or deleted by the app, so an order
+// (items, prices, total, status) cannot be edited after it is placed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // The profile document written at registration and when the name changes.
+    // `photoUrl` and `phone` only exist on accounts created by early builds.
+    function validProfile() {
+      return request.resource.data.keys().hasOnly(
+        ['name', 'email', 'photoUrl', 'phone', 'createdAt']
+      );
+    }
+
+    function validCartLine() {
+      return request.resource.data.quantity is int
+        && request.resource.data.quantity >= 1
+        && request.resource.data.quantity <= 1000;
+    }
+
+    // A new order starts as "processing" and is stamped by the server.
+    function validNewOrder() {
+      let order = request.resource.data;
+      return order.status == 'processing'
+        && order.createdAt == request.time
+        && order.items is list
+        && order.items.size() > 0
+        && order.total is number
+        && order.total >= 0
+        && order.paymentMethod in ['cashOnDelivery', 'card'];
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile();
+      allow delete: if false;
+
+      match /cart/{productId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validCartLine();
+      }
+
+      match /favorites/{productId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      match /addresses/{addressId} {
+        allow read, write: if isOwner(uid);
+      }
+
+      match /orders/{orderId} {
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && validNewOrder();
+        // A retry of the same order (after a timeout) is a write to an
+        // existing document: only its timestamp may differ.
+        allow update: if isOwner(uid)
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['createdAt'])
+          && request.resource.data.status == 'processing';
+        allow delete: if false;
+      }
+    }
+  }
+}
