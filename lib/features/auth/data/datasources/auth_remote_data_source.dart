@@ -52,8 +52,6 @@ class AuthRemoteDataSource {
       await _firestore.collection('users').doc(uid).set({
         'name': name,
         'email': email,
-        'photoUrl': null,
-        'phone': null,
         'createdAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
     } on FirebaseException {

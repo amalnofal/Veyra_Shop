@@ -5,9 +5,10 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../auth/domain/entities/app_user.dart';
 
 class ProfileHeader extends StatelessWidget {
-  const ProfileHeader({super.key, required this.user});
+  const ProfileHeader({super.key, required this.user, required this.onEditName});
 
   final AppUser? user;
+  final VoidCallback onEditName;
 
   String get _displayName {
     final name = user?.name?.trim();
@@ -44,9 +45,31 @@ class ProfileHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Text(_displayName, textAlign: TextAlign.center, style: styles.title),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                _displayName,
+                textAlign: TextAlign.center,
+                style: styles.title,
+              ),
+            ),
+            if (user != null)
+              IconButton(
+                onPressed: onEditName,
+                tooltip: 'Edit name',
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(
+                  Icons.edit_outlined,
+                  size: 18,
+                  color: AppColors.primary,
+                ),
+              ),
+          ],
+        ),
         if (user != null) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(user!.email, textAlign: TextAlign.center, style: styles.caption),
         ],
       ],

@@ -42,7 +42,7 @@ class OrdersScreen extends StatelessWidget {
       case ListStatus.success:
         if (state.orders.isEmpty) {
           return EmptyState(
-            icon: Icons.receipt_long_outlined,
+            icon: Icons.inventory_2_outlined,
             title: 'No orders yet',
             message: 'Your orders will show up here once you place one.',
             actionLabel: 'Start shopping',

@@ -37,6 +37,8 @@ import '../../features/products/presentation/screens/home_screen.dart';
 import '../../features/products/presentation/screens/listing_screen.dart';
 import '../../features/products/presentation/screens/product_details_screen.dart';
 import '../../features/products/presentation/screens/search_screen.dart';
+import '../../features/profile/presentation/cubit/change_password_cubit.dart';
+import '../../features/profile/presentation/screens/change_password_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shell/presentation/screens/main_shell.dart';
 import '../di/injection.dart';
@@ -239,6 +241,14 @@ GoRouter createRouter(AuthCubit authCubit) {
         // The order is passed by the screen that opens this one.
         builder: (context, state) =>
             OrderDetailsScreen(order: state.extra as Order?),
+      ),
+      GoRoute(
+        path: AppRoutes.changePassword,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) => sl<ChangePasswordCubit>(),
+          child: const ChangePasswordScreen(),
+        ),
       ),
     ],
   );

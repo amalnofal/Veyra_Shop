@@ -9,6 +9,8 @@ class PasswordField extends StatefulWidget {
     super.key,
     required this.controller,
     required this.autofillHints,
+    this.label = 'Password',
+    this.hint = 'At least 6 characters',
     this.textInputAction,
     this.enabled = true,
     this.onSubmitted,
@@ -16,6 +18,8 @@ class PasswordField extends StatefulWidget {
 
   final TextEditingController controller;
   final Iterable<String> autofillHints;
+  final String label;
+  final String hint;
   final TextInputAction? textInputAction;
   final bool enabled;
   final ValueChanged<String>? onSubmitted;
@@ -31,8 +35,8 @@ class _PasswordFieldState extends State<PasswordField> {
   Widget build(BuildContext context) {
     return AuthTextField(
       controller: widget.controller,
-      label: 'Password',
-      hint: 'At least 6 characters',
+      label: widget.label,
+      hint: widget.hint,
       validator: Validators.password,
       textInputAction: widget.textInputAction,
       autofillHints: widget.autofillHints,

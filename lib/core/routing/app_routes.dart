@@ -8,6 +8,8 @@ abstract final class AppRoutes {
   static const addressForm = '/addresses/form';
   static const checkout = '/checkout';
 
+  static const changePassword = '/profile/password';
+
   static const orders = '/orders';
   static String orderDetails(String id) => '/orders/$id';
 

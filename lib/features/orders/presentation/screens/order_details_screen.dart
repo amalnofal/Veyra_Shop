@@ -26,7 +26,7 @@ class OrderDetailsScreen extends StatelessWidget {
       body: SafeArea(
         child: order == null
             ? EmptyState(
-                icon: Icons.receipt_long_outlined,
+                icon: Icons.inventory_2_outlined,
                 title: 'Order not found',
                 message: "We couldn't find this order.",
                 actionLabel: 'My orders',

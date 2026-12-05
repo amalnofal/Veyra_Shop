@@ -23,6 +23,11 @@ import '../../features/orders/data/datasources/order_remote_data_source.dart';
 import '../../features/orders/data/repositories/order_repository_impl.dart';
 import '../../features/orders/domain/repositories/order_repository.dart';
 import '../../features/products/data/datasources/product_remote_data_source.dart';
+import '../../features/profile/data/datasources/profile_remote_data_source.dart';
+import '../../features/profile/data/repositories/profile_repository_impl.dart';
+import '../../features/profile/domain/repositories/profile_repository.dart';
+import '../../features/profile/presentation/cubit/change_password_cubit.dart';
+import '../../features/profile/presentation/cubit/edit_name_cubit.dart';
 import '../../features/products/data/repositories/product_repository_impl.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/presentation/cubit/search_cubit.dart';
@@ -92,5 +97,18 @@ Future<void> setupDependencies() async {
     )
     ..registerLazySingleton<OrderRepository>(
       () => OrderRepositoryImpl(sl<OrderRemoteDataSource>()),
+    )
+    ..registerLazySingleton<ProfileRemoteDataSource>(
+      () => ProfileRemoteDataSource(sl<FirebaseAuth>(), sl<FirebaseFirestore>()),
+    )
+    ..registerLazySingleton<ProfileRepository>(
+      () => ProfileRepositoryImpl(sl<ProfileRemoteDataSource>()),
+    )
+    // A fresh cubit for every sheet or screen that needs one.
+    ..registerFactory<EditNameCubit>(
+      () => EditNameCubit(sl<ProfileRepository>()),
+    )
+    ..registerFactory<ChangePasswordCubit>(
+      () => ChangePasswordCubit(sl<ProfileRepository>()),
     );
 }
