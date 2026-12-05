@@ -11,5 +11,8 @@ class OrderRepositoryImpl implements OrderRepository {
   String newId(String uid) => _remote.newId(uid);
 
   @override
+  Stream<List<Order>> watchOrders(String uid) => _remote.watchOrders(uid);
+
+  @override
   Future<void> place(String uid, Order order) => _remote.place(uid, order);
 }

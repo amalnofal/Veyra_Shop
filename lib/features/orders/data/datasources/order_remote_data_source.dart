@@ -15,6 +15,19 @@ class OrderRemoteDataSource {
 
   String newId(String uid) => _user(uid).collection('orders').doc().id;
 
+  Stream<List<Order>> watchOrders(String uid) {
+    return _user(uid)
+        .collection('orders')
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map(
+          (snapshot) => snapshot.docs
+              .map((doc) => OrderModel.fromDoc(doc.id, doc.data()))
+              .whereType<Order>()
+              .toList(),
+        );
+  }
+
   /// The order and the emptied cart are one batch, so they never disagree:
   /// either the order exists and the bought lines are gone, or nothing changed.
   /// `set` on a fixed id makes a retry overwrite the same order.
