@@ -20,6 +20,8 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   final _formKey = GlobalKey<FormState>();
+  // Errors appear after the first failed submit, not while typing.
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   final _email = TextEditingController();
   final _password = TextEditingController();
 
@@ -32,7 +34,10 @@ class _LoginFormState extends State<LoginForm> {
 
   void _submit() {
     FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
+      return;
+    }
     context.read<AuthFormCubit>().signIn(
       email: _email.text,
       password: _password.text,
@@ -48,7 +53,7 @@ class _LoginFormState extends State<LoginForm> {
 
         return Form(
           key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
+          autovalidateMode: _autovalidate,
           child: AutofillGroup(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

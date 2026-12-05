@@ -23,6 +23,8 @@ class ForgotPasswordForm extends StatefulWidget {
 
 class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
   final _formKey = GlobalKey<FormState>();
+  // Errors appear after the first failed submit, not while typing.
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   final _email = TextEditingController();
 
   @override
@@ -33,7 +35,10 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
 
   void _submit() {
     FocusScope.of(context).unfocus();
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
+      return;
+    }
     context.read<AuthFormCubit>().sendPasswordReset(_email.text);
   }
 
@@ -52,7 +57,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
 
         return Form(
           key: _formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
+          autovalidateMode: _autovalidate,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
