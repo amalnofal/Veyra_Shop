@@ -37,6 +37,20 @@ class Order extends Equatable {
 
   double get total => subtotal + shippingFee;
 
+  Order withStatus(OrderStatus status) {
+    return Order(
+      id: id,
+      orderNumber: orderNumber,
+      items: items,
+      subtotal: subtotal,
+      shippingFee: shippingFee,
+      paymentMethod: paymentMethod,
+      deliveryAddress: deliveryAddress,
+      status: status,
+      createdAt: createdAt,
+    );
+  }
+
   int get itemCount => items.fold(0, (sum, item) => sum + item.quantity);
 
   @override

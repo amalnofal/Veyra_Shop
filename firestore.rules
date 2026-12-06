@@ -2,8 +2,8 @@ rules_version = '2';
 
 // VEYRA Shop: every user can only reach their own data, under users/{uid}.
 // Products added by an admin are readable by every signed-in user.
-// Orders can be created but never changed or deleted by the app, so an order
-// (items, prices, total, status) cannot be edited after it is placed.
+// Orders can be created by their owner and never deleted. After that only an
+// admin can change one, and only its status.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -87,6 +87,11 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // Admins list every customer's orders with a collection group query.
+    match /{path=**}/orders/{orderId} {
+      allow read: if isAdmin();
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
       allow create, update: if isOwner(uid) && validProfile();
@@ -114,6 +119,12 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys()
               .hasOnly(['createdAt'])
           && request.resource.data.status == 'processing';
+        // An admin moves an order along: only `status` may change.
+        allow update: if isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status'])
+          && request.resource.data.status in
+              ['processing', 'shipped', 'delivered'];
         allow delete: if false;
       }
     }

@@ -4,9 +4,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/addresses/domain/entities/address.dart';
 import '../../features/admin/presentation/cubit/admin_cubit.dart';
+import '../../features/admin/domain/entities/admin_order.dart';
+import '../../features/admin/domain/repositories/admin_repository.dart';
+import '../../features/admin/presentation/cubit/admin_order_details_cubit.dart';
+import '../../features/admin/presentation/cubit/admin_orders_cubit.dart';
 import '../../features/admin/presentation/cubit/admin_product_form_cubit.dart';
 import '../../features/admin/presentation/cubit/admin_products_cubit.dart';
 import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
+import '../../features/admin/presentation/screens/admin_order_details_screen.dart';
+import '../../features/admin/presentation/screens/admin_orders_screen.dart';
 import '../../features/admin/presentation/screens/admin_product_form_screen.dart';
 import '../../features/admin/presentation/screens/admin_products_screen.dart';
 import '../../features/addresses/presentation/cubit/addresses_cubit.dart';
@@ -282,6 +288,28 @@ GoRouter createRouter(AuthCubit authCubit) {
         builder: (context, state) => BlocProvider(
           create: (_) => sl<AdminProductFormCubit>()..loadCategories(),
           child: AdminProductFormScreen(product: state.extra as Product?),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.adminOrders,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) => AdminOrdersCubit(sl<AdminRepository>()),
+          child: const AdminOrdersScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.adminOrderDetails,
+        parentNavigatorKey: _rootKey,
+        // The order is passed by the list; without it there is nothing to show.
+        redirect: (context, state) =>
+            state.extra is AdminOrder ? null : AppRoutes.adminOrders,
+        builder: (context, state) => BlocProvider(
+          create: (_) => AdminOrderDetailsCubit(
+            sl<AdminRepository>(),
+            state.extra as AdminOrder,
+          ),
+          child: const AdminOrderDetailsScreen(),
         ),
       ),
     ],
