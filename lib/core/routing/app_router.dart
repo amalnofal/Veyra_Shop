@@ -4,7 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/addresses/domain/entities/address.dart';
 import '../../features/admin/presentation/cubit/admin_cubit.dart';
+import '../../features/admin/presentation/cubit/admin_product_form_cubit.dart';
+import '../../features/admin/presentation/cubit/admin_products_cubit.dart';
 import '../../features/admin/presentation/screens/admin_dashboard_screen.dart';
+import '../../features/admin/presentation/screens/admin_product_form_screen.dart';
+import '../../features/admin/presentation/screens/admin_products_screen.dart';
 import '../../features/addresses/presentation/cubit/addresses_cubit.dart';
 import '../../features/addresses/presentation/screens/address_form_screen.dart';
 import '../../features/addresses/presentation/screens/addresses_screen.dart';
@@ -28,6 +32,7 @@ import '../../features/orders/domain/repositories/order_repository.dart';
 import '../../features/orders/presentation/cubit/orders_cubit.dart';
 import '../../features/orders/presentation/screens/order_details_screen.dart';
 import '../../features/orders/presentation/screens/orders_screen.dart';
+import '../../features/products/domain/entities/product.dart';
 import '../../features/products/domain/repositories/product_repository.dart';
 import '../../features/products/presentation/cubit/categories_cubit.dart';
 import '../../features/products/presentation/cubit/home_cubit.dart';
@@ -261,6 +266,23 @@ GoRouter createRouter(AuthCubit authCubit) {
         path: AppRoutes.admin,
         parentNavigatorKey: _rootKey,
         builder: (context, state) => const AdminDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.adminProducts,
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) => sl<AdminProductsCubit>()..load(),
+          child: const AdminProductsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.adminProductForm,
+        parentNavigatorKey: _rootKey,
+        // The product being edited is passed by the list; null means add.
+        builder: (context, state) => BlocProvider(
+          create: (_) => sl<AdminProductFormCubit>()..loadCategories(),
+          child: AdminProductFormScreen(product: state.extra as Product?),
+        ),
       ),
     ],
   );

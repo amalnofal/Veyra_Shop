@@ -1,6 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/utils/responsive.dart';
+import '../../../profile/presentation/widgets/profile_menu.dart';
+import '../../../profile/presentation/widgets/profile_tile.dart';
 
 class AdminDashboardScreen extends StatelessWidget {
   const AdminDashboardScreen({super.key});
@@ -9,11 +13,20 @@ class AdminDashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Admin panel')),
-      body: const SafeArea(
-        child: EmptyState(
-          icon: Icons.admin_panel_settings_outlined,
-          title: "You're signed in as an admin",
-          message: 'Product and order management will appear here.',
+      body: SafeArea(
+        child: ListView(
+          padding: EdgeInsets.all(context.pagePadding),
+          children: [
+            ProfileMenu(
+              children: [
+                ProfileTile(
+                  icon: const Icon(Icons.inventory_2_outlined),
+                  label: 'Manage products',
+                  onTap: () => context.push(AppRoutes.adminProducts),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

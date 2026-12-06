@@ -11,6 +11,8 @@ abstract final class AppRoutes {
   static const changePassword = '/profile/password';
 
   static const admin = '/admin';
+  static const adminProducts = '/admin/products';
+  static const adminProductForm = '/admin/products/form';
 
   static const orders = '/orders';
   static String orderDetails(String id) => '/orders/$id';

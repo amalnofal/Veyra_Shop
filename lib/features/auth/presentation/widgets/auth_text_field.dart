@@ -17,6 +17,8 @@ class AuthTextField extends StatelessWidget {
     this.obscureText = false,
     this.suffixIcon,
     this.enabled = true,
+    this.minLines,
+    this.maxLines = 1,
     this.onSubmitted,
   });
 
@@ -31,6 +33,8 @@ class AuthTextField extends StatelessWidget {
   final bool obscureText;
   final Widget? suffixIcon;
   final bool enabled;
+  final int? minLines;
+  final int? maxLines;
   final ValueChanged<String>? onSubmitted;
 
   @override
@@ -51,6 +55,8 @@ class AuthTextField extends StatelessWidget {
           autofillHints: autofillHints,
           textCapitalization: textCapitalization,
           obscureText: obscureText,
+          minLines: minLines,
+          maxLines: maxLines,
           onFieldSubmitted: onSubmitted,
           style: styles.input,
           decoration: InputDecoration(hintText: hint, suffixIcon: suffixIcon),

@@ -11,6 +11,8 @@ import '../../features/admin/data/datasources/admin_remote_data_source.dart';
 import '../../features/admin/data/repositories/admin_repository_impl.dart';
 import '../../features/admin/domain/repositories/admin_repository.dart';
 import '../../features/admin/presentation/cubit/admin_cubit.dart';
+import '../../features/admin/presentation/cubit/admin_product_form_cubit.dart';
+import '../../features/admin/presentation/cubit/admin_products_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -130,5 +132,11 @@ Future<void> setupDependencies() async {
     )
     ..registerFactory<ChangePasswordCubit>(
       () => ChangePasswordCubit(sl<ProfileRepository>()),
+    )
+    ..registerFactory<AdminProductsCubit>(
+      () => AdminProductsCubit(sl<ProductRepository>()),
+    )
+    ..registerFactory<AdminProductFormCubit>(
+      () => AdminProductFormCubit(sl<ProductRepository>()),
     );
 }
