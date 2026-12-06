@@ -37,6 +37,12 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 28),
             ProfileMenu(
               children: [
+                if (isAdmin)
+                  ProfileTile(
+                    icon: const Icon(Icons.admin_panel_settings_outlined),
+                    label: 'Admin panel',
+                    onTap: () => context.push(AppRoutes.admin),
+                  ),
                 ProfileTile(
                   icon: const BoxIcon(),
                   label: 'My orders',
@@ -52,12 +58,6 @@ class ProfileScreen extends StatelessWidget {
                   label: 'Change password',
                   onTap: () => context.push(AppRoutes.changePassword),
                 ),
-                if (isAdmin)
-                  ProfileTile(
-                    icon: const Icon(Icons.admin_panel_settings_outlined),
-                    label: 'Admin panel',
-                    onTap: () => context.push(AppRoutes.admin),
-                  ),
                 ProfileTile(
                   icon: const Icon(Icons.logout_rounded),
                   label: 'Sign out',

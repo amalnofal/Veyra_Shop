@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/di/injection.dart';
 import 'core/routing/app_router.dart';
+import 'core/theme/app_scroll_behavior.dart';
 import 'core/theme/app_theme.dart';
 import 'features/addresses/presentation/cubit/addresses_cubit.dart';
 import 'features/admin/presentation/cubit/admin_cubit.dart';
@@ -36,6 +37,7 @@ class _VeyraAppState extends State<VeyraShop> {
         title: 'VEYRA SHOP',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
+        scrollBehavior: const AppScrollBehavior(),
         routerConfig: _router,
         builder: (context, child) {
           return MediaQuery.withClampedTextScaling(
