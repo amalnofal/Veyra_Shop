@@ -13,8 +13,17 @@ class HomeCubit extends Cubit<HomeState> {
 
   static const _heroCategory = 'furniture';
 
-  Future<void> load() async {
-    emit(const HomeState(status: ListStatus.loading));
+  Future<void> load() => _fetch(showLoading: true);
+
+  /// Pull to refresh: reloads the catalog (including new admin products)
+  /// without replacing the screen with a loading state.
+  Future<void> refresh() {
+    _repository.invalidateCustomProducts();
+    return _fetch(showLoading: false);
+  }
+
+  Future<void> _fetch({required bool showLoading}) async {
+    if (showLoading) emit(const HomeState(status: ListStatus.loading));
     try {
       final categoriesFuture = _repository.getCategories();
       final featuredFuture = _repository.getProducts(skip: 0, limit: 8);
@@ -56,7 +65,8 @@ class HomeCubit extends Cubit<HomeState> {
         ),
       );
     } catch (e) {
-      if (isClosed) return;
+      // A failed refresh keeps what is already on screen.
+      if (isClosed || !showLoading) return;
       emit(HomeState(status: ListStatus.failure, error: e.toString()));
     }
   }

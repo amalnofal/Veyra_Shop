@@ -65,6 +65,10 @@ class ProductRepositoryImpl implements ProductRepository {
     }
   }
 
+  /// The loaded list stays as the fallback if the reload fails (offline).
+  @override
+  void invalidateCustomProducts() => _customLoadedAt = null;
+
   void _forgetCustom(int id) {
     _customProducts = null;
     _customLoadedAt = null;

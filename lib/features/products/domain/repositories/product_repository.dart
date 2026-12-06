@@ -31,6 +31,10 @@ abstract class ProductRepository {
   /// Ids that no longer exist in the catalog are skipped.
   Future<List<Product>> getProductsByIds(List<int> ids);
 
+  /// Makes the next first-page request reload the admin products instead of
+  /// reusing the ones loaded a moment ago (pull to refresh).
+  void invalidateCustomProducts();
+
   Future<List<ProductCategory>> getCategories();
 
   /// Category slug -> thumbnail of its first product, fetched in one request.
